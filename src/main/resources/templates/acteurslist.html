@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Liste des Acteurs</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">Liste des Acteurs</h1>
+    <a th:href="@{/acteurs/new}" class="btn btn-success mb-3">Ajouter un Acteur</a>
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="acteur : ${acteurs}">
+            <td th:text="${acteur.id}"></td>
+            <td th:text="${acteur.nom}"></td>
+            <td th:text="${acteur.prenom}"></td>
+            <td>
+                <a th:href="@{/acteurs/edit/{id}(id=${acteur.id})}" class="btn btn-outline-info btn-sm">Modifier</a>
+                <a th:href="@{/acteurs/delete/{id}(id=${acteur.id})}" class="btn btn-outline-danger btn-sm"
+                   onclick="return confirm('Voulez-vous vraiment supprimer cet acteur ?')">Supprimer</a>
+            </td>
+        </tr>
+        <tr th:if="${acteurs == null or acteurs.empty}">
+            <td colspan="4" class="text-center">Aucun acteur trouvé</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

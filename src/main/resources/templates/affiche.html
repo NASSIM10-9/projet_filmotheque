@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Liste des films</title>
+</head>
+<body>
+<div class="container mt-4">
+    <!-- Search Form -->
+    <form action="/film/find" method="get" class="mb-3">
+        <div class="input-group">
+            <label for="titre" class="input-group-text">Titre du film :</label>
+            <input type="text" name="title" id="titre" class="form-control" th:value="${mot}">
+            <button type="submit" class="btn btn-secondary">Rechercher</button>
+        </div>
+    </form>
+
+    <!-- Category Filter -->
+    <form id="formCat" method="post" action="/film/filterByCategorie" class="mb-3">
+        <select name="idcat" class="form-select" onchange="document.getElementById('formCat').submit()">
+            <option value="0" th:selected="${idcat == 0}">Toutes les catégories</option>
+            <option th:each="cat : ${categories}"
+                    th:value="${cat.id}"
+                    th:text="${cat.nom}"
+                    th:selected="${idcat == cat.id}">
+            </option>
+        </select>
+    </form>
+
+    <!-- Films Table -->
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Description</th>
+            <th>Année Parution</th>
+            <th>Catégorie</th>
+            <th>Acteurs</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="f : ${films}">
+            <td th:text="${f.id}"></td>
+            <td th:text="${f.titre}"></td>
+            <td th:text="${f.description}"></td>
+            <td th:text="${f.anneparution}"></td>
+            <td th:text="${f.categorie?.nom}"></td>
+            <td>
+                    <span th:each="acteur, iterStat : ${f.acteurs}"
+                          th:text="${acteur.nom} + ' ' + ${acteur.prenom} + (${iterStat.last} ? '' : ', ')">
+                    </span>
+                <span th:if="${f.acteurs == null or f.acteurs.empty}">Aucun acteur</span>
+            </td>
+            <td>
+                <a th:href="@{/film/update/{id}(id=${f.id})}" class="btn btn-outline-info btn-sm">Modifier</a>
+                <a th:href="@{/film/delete/{id}(id=${f.id})}" class="btn btn-outline-danger btn-sm"
+                   onclick="return confirm('Voulez-vous vraiment supprimer ce film ?')">Supprimer</a>
+            </td>
+        </tr>
+        <tr th:if="${films == null or films.empty}">
+            <td colspan="7" class="text-center">Aucun film trouvé</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Add Film Button -->
+    <div class="text-end">
+        <a th:href="@{/film/new}" class="btn btn-success">Ajouter un Film</a>
+    </div>
+</div>
+</body>
+</html>
